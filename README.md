@@ -14,3 +14,10 @@ It is a discrete block of app UI containing:
 
 Flutter tree structures
 
+Discussing file structure and project file
+
+MaterialApp & Scaffold
+
+Discuss common built-in widgets
+
+[//]: # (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)
