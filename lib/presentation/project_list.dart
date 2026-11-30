@@ -41,7 +41,8 @@ class _ProjectListState extends State<ProjectList> {
                 child: ListTile(
                   leading: ClipRRect(
                     borderRadius: BorderRadius.all(Radius.circular(20.0)),
-                    child: Image.asset(list[index].image!),
+                    child: Hero(tag: 'image-${list[index].image}',
+                    child: Image.asset(list[index].image!)),
                   ),
                   title: Text(list[index].heading!),
                   subtitle: Text(list[index].subHeading!),
