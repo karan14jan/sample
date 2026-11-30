@@ -1,7 +1,37 @@
 import 'package:flutter/material.dart';
+import 'package:sample/presentation/project_list.dart';
 
 void main() {
+  // Role-based Access
+  // Applicant, Consultant, Investor, Admin
+
   runApp(MaterialApp(home: MyApp()));
+}
+
+class Applicant {
+  void register() {
+    print("Register");
+  }
+}
+
+class Consultant extends Applicant{
+  void createCommunicationChannel(){
+    print("Create channel");
+  }
+}
+
+class Investor with CanInvest{
+
+}
+
+class Admin extends Consultant with CanInvest {
+
+}
+
+mixin CanInvest {
+  void invest(){
+    print("Make investment");
+  }
 }
 
 class MyApp extends StatelessWidget {
@@ -9,23 +39,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Wrap(
-        children: [
-          Text("HI All"),
-          Container(height: 2,),
-          Container(
-            color: Colors.amber[700],
-            child: Text("Hi Ashraff"),
-          ),
-          Container(
-            color: Colors.black38,
-            child: Text("Hi Ashraff"),
-            decoration: BoxDecoration(),
-          ),
-        ],
-      ),
-    );
+    return Scaffold(body: ProjectList());
   }
 }
 
@@ -42,4 +56,3 @@ class _MyFirstStatefulWidgetState extends State<MyFirstStatefulWidget> {
     return const Placeholder();
   }
 }
-

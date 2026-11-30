@@ -20,4 +20,12 @@ MaterialApp & Scaffold
 
 Discuss common built-in widgets
 
+Discuss about StatefulWidgets
+
+Discuss about built_value and freezed for data class modeling
+
+Discuss about ListView
+
+Diacuss about Animations
+
 [//]: # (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)
