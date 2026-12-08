@@ -28,4 +28,11 @@ Discuss about ListView
 
 Diacuss about Animations
 
-[//]: # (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)
+08/12/26
+- Encapsulation
+- Inheritance
+- Polymorphism
+- Abstraction
+
+Sound null safety
+

@@ -1,18 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:injectable/injectable.dart';
+import 'package:sample/firebase_injectable_module.dart';
+import 'package:sample/injection.dart';
 import 'package:sample/presentation/my_animation_page.dart';
 import 'package:sample/presentation/project_list.dart';
 import 'package:sample/presentation/tween_animation_page.dart';
+import 'package:sample/string_extension.dart';
 
 void main() {
   // Role-based Access
   // Applicant, Consultant, Investor, Admin
-
+  // configureDI(Environment.dev);
   runApp(MaterialApp(home: MyApp()));
 }
 
 class Applicant {
   void register() {
     print("Register");
+    String text = "abc";
+    text.doCamelCase(text);
   }
 }
 

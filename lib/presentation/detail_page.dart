@@ -25,15 +25,15 @@ class _DetailPageState extends State<DetailPage> with TickerProviderStateMixin {
       begin: Colors.grey,
       end: Colors.green,
     ).animate(_controller);
-    _controller.addListener((){
+    _controller.addListener(() {
       print(_tween.value);
     });
-    _controller.addStatusListener((status){
-      if(status.isCompleted){
+    _controller.addStatusListener((status) {
+      if (status.isCompleted) {
         setState(() {
           isSaved = true;
         });
-      } else if(status.isDismissed){
+      } else if (status.isDismissed) {
         setState(() {
           isSaved = false;
         });
@@ -57,19 +57,15 @@ class _DetailPageState extends State<DetailPage> with TickerProviderStateMixin {
           ),
           SizedBox(height: 10),
           AnimatedBuilder(
-            child: Container(width: 40, height: 40, color: _tween.value,),
             animation: _controller,
             builder: (context, child) {
-              return InkWell(
-                onTap: () {
-                  if(isSaved == false){
-                    _controller.forward();
-                  } else {
-                    _controller.reverse();
-                  }
-                },
-                child: Container(child: child),
-              );
+              return IconButton(onPressed: () {
+                if(isSaved) {
+                  _controller.reverse();
+                } else if(!isSaved){
+                  _controller.forward();
+                }
+              }, icon: Icon(Icons.bookmark, color: _tween.value,));
             },
           ),
           SizedBox(height: 10),
